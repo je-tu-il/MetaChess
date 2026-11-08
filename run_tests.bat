@@ -1,8 +1,12 @@
 @echo off
 chcp 65001 >nul
-echo [TESTS] Verification syntaxique modules MetaChess...
-python -m py_compile "%~dp0metachess_pipeline.py"
-python -m py_compile "%~dp0chess_vision.py"
-python -m py_compile "%~dp0stockfish_engine.py"
-echo [OK] Verification terminee.
-exit /b 0
+cd /d "%~dp0"
+echo [TESTS] Verification des modules MetaChess et du moteur Stockfish...
+python test_metachess.py
+if %ERRORLEVEL% EQU 0 (
+    echo [OK] Tous les tests MetaChess sont valides.
+    exit /b 0
+) else (
+    echo [ERREUR] Echec des tests MetaChess.
+    exit /b 1
+)
